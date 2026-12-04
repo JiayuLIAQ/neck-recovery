@@ -157,3 +157,101 @@ dialog::backdrop {background:#1d322d68}
 @media(max-width:500px) {.figure img {width:130%; max-width:none; flex-shrink:0}}
 @media(max-width:350px) {.tabs a {padding:8px 4px}.nav-wrap {gap:7px}.daily-pips {display:none}.stage {grid-template-columns:1.27fr .8fr}.clock {font-size:3.1rem}.actions .secondary {padding-inline:6px}.trainer {padding-inline:12px}}
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important; animation:none!important}}
+
+/* Shared controls for the English and Chinese editions. */
+.skip {position:absolute; left:12px; top:9px; z-index:8; padding:10px 14px; background:var(--green); color:white; border-radius:8px; transform:translateY(-160%)}
+.skip:focus {transform:none}
+#main-content:focus {outline:0}
+.nav-tools {display:flex; align-items:center; margin-left:auto; gap:9px}
+.nav-tools .sound {margin:0}
+.language {display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:7px 12px; color:var(--green); white-space:nowrap; border:1px solid var(--edge); border-radius:30px; font-size:.92rem; font-weight:600; text-decoration:none}
+.language:hover,.edit-plan:hover:not(:disabled),.share-link:hover {background:#eef3e9}
+html:lang(en) .brand {letter-spacing:-.045em}
+#training .page-head {margin-bottom:8px}
+.routine-intro {display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 17px; color:#536358; font-size:.96rem; line-height:1.5}
+#edit-hint {font-size:.86rem; margin-top:3px}
+.edit-plan,.share-link {display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:7px 13px; font-weight:600; font-size:.9rem; color:var(--green); background:transparent; border:1px solid #cdd8ca; border-radius:9px; flex:none}
+.edit-plan .ico,.share-link .ico {width:16px; height:16px}
+.plan:has(.plan-row:nth-child(-n+3):last-child) {align-self:start}
+.stage-data {min-width:0}
+html:lang(en) .stage h2 {letter-spacing:-.05em; line-height:1.12}
+.actions {flex-wrap:wrap}
+.actions .primary {min-width:96px}
+.page-footer {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px 16px; margin:15px 3px 0}
+.page-footer .footer-note {margin:0; justify-content:flex-start}
+.footer-note a {color:#4d6b55; text-underline-offset:3px}
+.share-tools {display:flex; align-items:center; gap:7px}
+.share-link {border:0; color:#46644f; min-height:40px; font-weight:550}
+#share-status {color:var(--green); font-size:.84rem}
+#share-status:empty {display:none}
+#share-fallback {flex-basis:100%; display:flex; align-items:center; gap:8px; justify-content:flex-end; color:var(--muted); font-size:.9rem}
+#share-url {min-width:0; width:min(355px,65%); padding:7px; border:1px solid var(--edge); border-radius:7px}
+input:focus-visible,select:focus-visible {outline:3px solid #bc743b; outline-offset:2px}
+
+#plan-editor {width:min(635px,calc(100vw - 28px)); padding:0; overflow:hidden; max-height:92vh; max-height:92dvh}
+.editor-form {display:flex; flex-direction:column; gap:0; max-height:min(90vh,780px); max-height:min(90dvh,780px)}
+.editor-head {padding:21px 22px 14px; border-bottom:1px solid var(--edge)}
+.editor-head h2 {font-size:1.46rem}
+.editor-head h2:focus {outline:none}
+.editor-intro {margin-top:4px; line-height:1.5; color:var(--muted); font-size:.94rem}
+.editor-exercises {overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; flex:1 1 auto; min-height:56px; padding:12px 15px 10px 22px; display:grid; gap:9px}
+.editor-card {background:#fafbf7; border:1px solid var(--edge); border-radius:10px; padding:0 12px}
+.editor-toggle {display:flex; align-items:center; gap:8px; min-height:45px; cursor:pointer}
+.editor-toggle input {width:18px; height:18px; flex:none; accent-color:var(--green); margin:0 3px 0 0}
+.editor-id {font:600 .75rem/1.1 Arial,sans-serif; padding:5px 6px; border-radius:5px; color:#44604a; background:#e7ede2}
+.editor-name {font-size:.96rem; font-weight:630}
+.editor-fields {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; border:0; padding:0 0 12px; margin:0; min-width:0}
+.editor-field {display:flex; flex-direction:column; gap:5px; justify-content:space-between; min-width:0}
+.editor-field span {font-size:.83rem; line-height:1.35; color:#536557}
+.editor-field input,.editor-field select,.editor-goal input {border:1px solid #b8c6b8; background:white; color:var(--ink); border-radius:7px; min-width:0; width:100%; min-height:39px; padding:6px 9px; font:inherit}
+.editor-field select {appearance:none; padding-right:20px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 2l4 4 4-4' fill='none' stroke='%234e674f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 7px center}
+.editor-goal {padding:10px 22px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--edge); font-weight:600; font-size:.94rem}
+.editor-goal input {width:70px}
+.editor-error,.editor-status {margin:3px 22px 5px; padding:8px 10px; line-height:1.45; border-radius:7px; font-size:.9rem}
+.editor-error {background:#fae8dc; color:#7b472d}
+.editor-status {background:#e9f1e4; color:#34573d}
+.editor-actions {display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; padding:10px 22px 16px; border-top:1px solid var(--edge)}
+.editor-restore {margin-right:auto; background:transparent; border-color:transparent; text-decoration:underline; text-underline-offset:3px; font-weight:450; padding-inline:0}
+@media(max-width:760px) {
+  .nav-wrap {gap:16px}.nav-tools {gap:5px}
+  .page-footer {align-items:start}.footer-note {max-width:100%}
+}
+@media(max-width:620px) {
+  html:lang(en) .nav-wrap {display:grid; grid-template-columns:1fr auto; grid-template-areas:"brand tools" "tabs tabs"; height:auto; row-gap:5px; padding:7px 0 6px}
+  html:lang(en) .brand {grid-area:brand; font-size:1.2rem}
+  html:lang(en) .nav-tools {grid-area:tools}
+  html:lang(en) .tabs {grid-area:tabs; gap:5px}
+  html:lang(en) .tabs a {flex:1; min-height:38px; padding:5px 9px}
+  .routine-intro {margin-bottom:12px; gap:9px; font-size:.9rem}
+  html:lang(en) .daily-goal {font-size:.81rem}
+  .edit-plan {font-size:.86rem; gap:4px; padding:6px 9px}
+  .editor-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:500px) {
+  .nav-tools .sound,.language {min-height:38px}.language {padding:6px 9px; font-size:.84rem}
+  html:lang(zh) .nav-wrap {gap:5px}
+  html:lang(en) .page-head {display:block}
+  html:lang(en) .daily-goal {padding:0; margin-top:5px}
+  #training .page-head {margin-bottom:8px}
+  html:lang(en) .stage {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  html:lang(en) .stage h2 {font-size:clamp(1.36rem,5.3vw,1.7rem); overflow-wrap:anywhere}
+  .routine-intro {align-items:flex-start}
+  .page-footer {margin-top:12px; gap:3px}.page-footer .share-link {padding-left:0}
+  .editor-head {padding:14px 14px 9px}.editor-exercises {padding:9px 9px 9px 14px}
+  .editor-goal {padding:8px 14px}.editor-actions {padding:8px 12px; gap:5px}
+  .editor-actions button {padding:8px 9px; font-size:.86rem}
+  .editor-error,.editor-status {margin-inline:13px}
+}
+@media(max-width:365px) {
+  html:lang(zh) .tabs .ico {display:none}
+  .routine-intro {flex-wrap:wrap}.routine-intro .edit-plan {min-height:38px}
+  html:lang(en) .stage {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  html:lang(en) .trainer-foot {gap:5px}
+  .editor-actions button {padding-inline:6px}
+}
+@media(max-height:510px) {
+  #plan-editor {overflow:auto}.editor-form {max-height:none}.editor-exercises {overflow:visible}.editor-actions {position:sticky; bottom:0; background:var(--white)}
+}
+.source-link {display:inline-block; color:var(--green); margin-top:8px; padding:5px 0; font-size:.9rem; text-underline-offset:3px}
+.week-dots.compact {flex-wrap:wrap; gap:1px 4px; margin-top:3px; color:#48664d; font-size:.72rem; font-variant-numeric:tabular-nums; line-height:1.2}
+.week-partial {color:#8a5338}

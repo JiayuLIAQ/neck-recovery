@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f3">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="按动作单完成颈部练习，计时并记录每次进度。">
-  <title>舒颈 · 颈部恢复训练</title>
+  <meta name="description" content="用计时器和动作图完成颈部练习，按自己的医嘱调整示例计划，在当前浏览器记录进度。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="颈部恢复训练 · 舒颈">
+  <meta property="og:description" content="用计时器和动作图完成颈部练习，按自己的医嘱调整示例计划，在当前浏览器记录进度。">
+  <meta property="og:url" content="https://jiayuliaq.github.io/neck-recovery/">
+  <link rel="canonical" href="https://jiayuliaq.github.io/neck-recovery/">
+  <link rel="alternate" hreflang="en" href="https://jiayuliaq.github.io/neck-recovery/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jiayuliaq.github.io/neck-recovery/">
+  <title>颈部恢复训练 · 舒颈</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -26,24 +33,34 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  </defs></svg>
-
+  <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m-6-6 3-3a4 4 0 0 1 6 6l-2 2"/></symbol>
+    </defs></svg>
+  <a class="skip" href="#main-content">跳至主要内容</a>
   <header class="site-header"><div class="nav-wrap">
     <a class="brand" href="#training" aria-label="舒颈，返回训练"><img src="./mark.svg" alt="" width="38" height="38"><span>舒颈</span></a>
     <nav class="tabs" aria-label="主导航">
-      <a href="#training" id="tab-training" aria-current="page"><svg class="ico"><use href="#i-timer"/></svg>训练台</a>
-      <a href="#history" id="tab-history"><svg class="ico"><use href="#i-history"/></svg>训练记录</a>
+      <a href="#training" id="tab-training" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg>训练台</a>
+      <a href="#history" id="tab-history"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg>训练记录</a>
     </nav>
-    <button type="button" id="sound" class="sound" aria-pressed="true" title="关闭提示音"><svg class="ico"><use href="#i-volume"/></svg><span>提示音</span></button>
+    <div class="nav-tools">
+      <button type="button" id="sound" class="sound" aria-pressed="true" aria-label="关闭提示音"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>提示音</span></button>
+      <a id="language" class="language" href="./en/" lang="en" hreflang="en" aria-label="Switch to English">English</a>
+    </div>
   </div></header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
+    <noscript><p class="alert">请在浏览器中开启 JavaScript，以使用计时和记录功能。</p></noscript>
     <div id="storage-alert" class="alert" role="alert" hidden></div>
     <section id="training" aria-labelledby="training-title">
       <div class="page-head">
-        <div><div class="dateline"><svg class="ico"><use href="#i-calendar"/></svg><span class="today-date"></span></div><h1 id="training-title">颈部恢复训练</h1></div>
-        <div class="daily-goal"><span class="daily-pips" aria-hidden="true"><i></i><i></i></span>今日完成 <b id="today-count">0 / 2</b> 次</div>
+        <div><div class="dateline"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="today-date"></span></div><h1 id="training-title">颈部恢复训练</h1></div>
+        <div class="daily-goal"><span class="daily-pips" aria-hidden="true"></span>今日完成 <b id="today-count">0 / 2</b> 次</div>
       </div>
+      <div class="routine-intro"><div>
+        <p id="routine-description">这是六个动作的示例计划。请按医生或物理治疗师的要求调整动作和次数。</p>
+        <p id="edit-hint" hidden>结束本次练习后可编辑计划。</p>
+      </div><button id="edit-plan" class="edit-plan" aria-describedby="edit-hint" type="button"><svg class="ico" aria-hidden="true"><use href="#i-adjust"/></svg>编辑计划</button></div>
       <div class="workspace">
         <article class="card trainer" aria-labelledby="exercise-title">
           <div class="trainer-top"><span class="section-key"><span class="signal"></span>当前动作</span><span id="ordinal" class="muted"></span></div>
@@ -60,21 +77,26 @@
           <div class="actions"><button id="action" class="primary" type="button"></button><button id="set-done" class="secondary" type="button" hidden>整组已完成</button><button id="end" class="secondary" type="button" hidden>结束本次</button></div>
           <div class="trainer-foot"><span>本次进度</span><div id="session-bars" class="session-bars" aria-hidden="true"></div><span id="session-progress"></span></div>
         </article>
-
-        <aside class="card plan" aria-labelledby="plan-title"><div class="card-head"><h2 id="plan-title">动作清单</h2><span class="muted">共 6 项</span></div><div id="plan-list" class="plan-list"></div></aside>
+        <aside class="card plan" aria-labelledby="plan-title"><div class="card-head"><h2 id="plan-title">动作清单</h2><span id="plan-count" class="muted">共 6 项</span></div><div id="plan-list" class="plan-list"></div></aside>
       </div>
-      <section class="card week-card" aria-labelledby="week-title"><div class="week-intro"><div class="mini-icon"><svg class="ico"><use href="#i-calendar"/></svg></div><h2 id="week-title">本周练习</h2><span id="week-range" class="muted"></span></div><div id="week" class="week"></div></section>
+      <section class="card week-card" aria-labelledby="week-title"><div class="week-intro"><div class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></div><h2 id="week-title">本周练习</h2><span id="week-range" class="muted"></span></div><div id="week" class="week"></div></section>
     </section>
     <section id="history" aria-labelledby="history-title" hidden>
-      <div class="page-head"><div><div class="dateline"><svg class="ico"><use href="#i-calendar"/></svg><span class="today-date"></span></div><h1 id="history-title">训练记录</h1></div></div>
+      <div class="page-head"><div><div class="dateline"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="today-date"></span></div><h1 id="history-title">训练记录</h1></div></div>
       <div class="history-stats card" id="stats"></div>
       <article class="card history-card"><div class="card-head"><h2>练习明细</h2><span id="history-count" class="muted"></span></div><div id="records"></div></article>
-      <div class="backup card"><div><h2>记录备份</h2><p>练习记录保存在当前浏览器。换设备时，可将已结束的练习导出，再在另一台设备导入合并。</p></div><div class="backup-actions"><button id="export" class="secondary"><svg class="ico"><use href="#i-down"/></svg>导出</button><button id="import" class="secondary"><svg class="ico"><use href="#i-up"/></svg>导入</button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="backup card"><div><h2>记录备份</h2><p>练习记录保存在当前浏览器。换设备时，可将已结束的练习导出，再在另一台设备导入合并。</p></div><div class="backup-actions"><button id="export" class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>导出</button><button id="import" class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>导入</button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
     </section>
-    <p class="footer-note"><svg class="ico"><use href="#i-info"/></svg>按你的动作单练习，拉伸时以不引起疼痛为度。</p>
+    <footer class="page-footer">
+      <p class="footer-note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>拉伸以舒适、无痛为度。 <a href="https://www.orthoinfo.org/bodypart/back/spine-conditioning-program/">康复练习指引（AAOS，英文）</a></span></p>
+      <div class="share-tools"><button id="copy-link" type="button" class="share-link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span>复制网页链接</span></button><span id="share-status" role="status" aria-live="polite"></span></div>
+      <label id="share-fallback" hidden>复制这个公开链接<input id="share-url" type="url" readonly></label>
+    </footer>
   </main>
-  <dialog id="modal"><div class="dialog-top"><strong id="dialog-kicker"></strong><button id="close-dialog" aria-label="关闭" class="icon-btn"><svg class="ico"><use href="#i-close"/></svg></button></div><div id="dialog-body"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+  <dialog id="modal"><div class="dialog-top"><strong id="dialog-kicker"></strong><button id="close-dialog" aria-label="关闭" class="icon-btn"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="dialog-body"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+  <dialog id="plan-editor" aria-labelledby="editor-title"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./share.js"></script>
 </body>
 </html>
