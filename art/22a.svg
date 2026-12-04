@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title">
+<title id="title">肩部耸肩</title>
+<style>
+.figure{fill:none;stroke:#37534a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.skin{fill:#f2cfac}.skinshade{fill:#dfae91;stroke:none}.top{fill:#9ab5a1}
+.fabric{fill:#839f8c;stroke:none}.hair{fill:#49584d}.fine{fill:none;stroke-width:1.15}
+.strand{fill:none;stroke:#71806c;stroke-width:1.12}.stitch{fill:none;stroke:#647e6b;stroke-width:1.12}
+.guide{fill:none;stroke:#ba6148;stroke-width:2.5}.softguide{fill:none;stroke:#d48b70;stroke-width:2;stroke-dasharray:2 4}
+.wall{fill:none;stroke:#a7bbaf;stroke-width:1.25}
+</style>
+<g class="figure">
+
+<path class="skin" d="M114 73 Q120 86 116 91 L97 96 Q101 109 129 116 Q149 106 159 95 L140 88 L138 74Z"/>
+<path class="skinshade" d="M115 76 Q120 88 137 89 L140 87 L139 76Z"/>
+
+<path class="hair" d="M142 53 Q155 59 158 49 Q160 42 153 39 Q157 31 151 28 Q142 22 137 33 Q130 36 132 42Z"/>
+<path class="strand" d="M145 33 Q153 30 153 38 M148 48 Q157 47 153 43"/>
+<path class="skin" d="M106 54 Q105 64 108 70 L107 74 Q108 76 111 76 Q115 87 124 87 Q131 86 137 78 Q142 71 143 61 Q147 45 133 40 Q111 31 106 54Z"/>
+<path class="hair" d="M105 63 Q100 55 104 46 Q110 30 127 31 Q142 31 146 44 Q149 54 141 65 L137 65 Q135 58 136 54 Q123 52 117 44 Q114 52 107 55Z"/>
+<path class="strand" d="M109 44 Q114 35 126 35 M121 39 Q127 48 140 49 M133 38 Q142 42 142 48"/>
+<path class="skin" d="M138 63 Q143 58 145 63 Q146 70 139 72"/>
+<path class="fine" d="M140 67 Q142 63 143 65 M109 61 Q111 59 115 60 M121 60 Q126 57 130 59 M110 65 Q113 66 115 64 M122 65 Q125 66 128 63 M117 66 L115 72 L118 73 M117 78 Q121 80 125 76"/>
+
+<path class="skin" d="M84 110 Q78 116 76 134 L73 159 Q74 163 84 163 L94 139 L99 120Z M169 112 Q179 121 181 136 L184 159 Q182 164 173 163 L164 139 L161 121Z"/>
+<path class="top" d="M116 88 Q113 96 125 102 Q139 103 141 88 L149 90 Q158 84 164 88 Q179 96 182 118 L164 129 L159 122 Q156 146 161 163 Q132 169 97 163 Q102 142 99 124 L94 129 L77 119 Q80 97 91 89 Q98 84 106 91Z"/>
+<path class="fabric" d="M100 121 Q107 117 111 111 Q108 130 102 137Z M159 113 Q154 137 146 165 L159 163 Q156 141 159 123 L164 129 L175 122 Q166 124 159 113Z"/>
+<path class="stitch" d="M112 91 Q114 106 128 107 Q141 107 145 92 M80 118 L93 125 M166 125 L179 118 M101 158 Q129 165 157 160 M109 144 Q114 147 120 146"/>
+<path class="guide" d="M63 117 Q62 101 70 89 M62 93 L70 88 L71 97 M194 117 Q195 101 187 89 M186 97 L187 88 L195 93"/>
+
+</g>
+</svg>

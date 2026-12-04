@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title">
+<title id="title">墙角胸肌拉伸</title>
+<style>
+.figure{fill:none;stroke:#37534a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.skin{fill:#f2cfac}.skinshade{fill:#dfae91;stroke:none}.top{fill:#9ab5a1}
+.fabric{fill:#839f8c;stroke:none}.hair{fill:#49584d}.fine{fill:none;stroke-width:1.15}
+.strand{fill:none;stroke:#71806c;stroke-width:1.12}.stitch{fill:none;stroke:#647e6b;stroke-width:1.12}
+.guide{fill:none;stroke:#ba6148;stroke-width:2.5}.softguide{fill:none;stroke:#d48b70;stroke-width:2;stroke-dasharray:2 4}
+.wall{fill:none;stroke:#a7bbaf;stroke-width:1.25}
+</style>
+<g class="figure">
+
+<path class="wall" d="M130 10 V45 M28 47 L130 16 L231 47 M130 168 V174"/>
+<path class="skin" d="M105 93 Q95 93 87 96 L63 92 L59 67 L58 58 Q59 54 57 51 L52 43 Q49 40 48 43 L50 51 L43 39 Q41 36 39 39 L44 50 L37 42 Q34 39 33 42 L39 53 L34 49 Q31 47 31 50 L37 61 Q39 64 44 69 L47 98 Q47 104 53 107 Q66 114 89 115 L103 111Z"/>
+<path class="skin" d="M155 93 Q165 93 173 96 L197 92 L201 67 L202 58 Q201 54 203 51 L208 43 Q211 40 212 43 L210 51 L217 39 Q219 36 221 39 L216 50 L223 42 Q226 39 227 42 L221 53 L226 49 Q229 47 229 50 L223 61 Q221 64 216 69 L213 98 Q213 104 207 107 Q194 114 171 115 L157 111Z"/>
+<path class="fine" d="M42 59 Q47 59 51 64 M54 58 L52 65 M218 59 Q213 59 209 64 M206 58 L208 65 M52 99 Q56 96 62 96 M208 99 Q204 96 198 96"/>
+<path class="skin" d="M117 71 Q122 83 116 90 L104 96 Q113 108 130 110 Q147 108 156 96 L144 90 Q138 83 143 71Z"/>
+<path class="skinshade" d="M119 77 Q130 89 141 78 L140 83 Q131 91 120 85Z"/>
+<path class="skin" d="M109 57 Q105 54 106 62 Q107 68 111 67 M150 57 Q155 54 154 62 Q153 68 149 67"/>
+<path class="hair" d="M108 53 Q104 38 119 32 Q133 25 145 36 Q155 42 151 58 Q151 68 144 74 Q138 81 130 80 Q121 80 115 74 Q108 69 108 53Z"/>
+<path class="hair" d="M118 43 Q107 40 112 30 Q111 24 119 23 Q123 17 130 22 Q140 19 144 26 Q150 34 142 41 Q132 47 118 43Z"/>
+<path class="strand" d="M117 31 Q121 26 127 27 M134 25 Q143 25 142 32 M120 37 Q127 42 137 37 M113 49 Q114 60 122 65 M145 47 Q145 59 136 63 M121 47 Q125 51 126 56"/>
+<path class="top" d="M116 89 Q131 96 144 89 L158 94 Q165 93 175 95 L180 113 Q172 119 160 118 Q155 139 163 161 Q132 170 98 161 Q104 136 99 118 Q88 119 80 113 L85 95 Q96 93 103 94Z"/>
+<path class="fabric" d="M100 118 Q107 119 111 116 Q105 126 103 139Z M156 117 Q162 120 167 117 Q157 130 160 154 L162 161 L145 164 Q148 140 156 117Z"/>
+<path class="stitch" d="M113 92 Q131 100 147 92 M86 96 L82 112 M173 96 L177 112 M103 115 Q108 109 109 104 M157 115 Q152 109 151 104 M109 132 L116 128 M143 144 Q148 141 153 140 M99 158 Q129 166 160 158"/>
+
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title">
+<title id="title">双手前伸拉伸上背</title>
+<style>
+.figure{fill:none;stroke:#37534a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.skin{fill:#f2cfac}.skinshade{fill:#dfae91;stroke:none}.top{fill:#9ab5a1}
+.fabric{fill:#839f8c;stroke:none}.hair{fill:#49584d}.fine{fill:none;stroke-width:1.15}
+.strand{fill:none;stroke:#71806c;stroke-width:1.12}.stitch{fill:none;stroke:#647e6b;stroke-width:1.12}
+.guide{fill:none;stroke:#ba6148;stroke-width:2.5}.softguide{fill:none;stroke:#d48b70;stroke-width:2;stroke-dasharray:2 4}
+.wall{fill:none;stroke:#a7bbaf;stroke-width:1.25}
+</style>
+<g class="figure">
+
+<path class="skin" d="M144 95 Q135 98 126 111 L98 126 Q86 129 76 133 L68 133 L61 136 Q57 140 62 142 L73 143 Q78 143 84 140 L106 137 Q120 134 135 128 L154 114Z"/>
+<path class="skin" d="M139 79 Q142 92 137 99 L135 103 Q144 113 162 110 L174 96 Q158 91 156 76Z"/>
+<path class="top" d="M146 92 Q151 101 162 101 Q171 100 173 95 Q185 96 194 109 Q205 124 209 151 L211 161 Q185 169 157 162 L154 130 Q149 130 144 125 L132 119 Q131 112 137 103 Q142 96 146 92Z"/>
+<path class="fabric" d="M165 112 Q173 125 174 143 L179 164 L158 161 L155 130 L145 125Z"/>
+<path class="stitch" d="M147 96 Q160 112 176 99 M157 147 Q159 153 165 154 M157 159 Q185 165 209 158"/>
+<g transform="translate(7 -3) rotate(-21 147 83)">
+<path class="hair" d="M144 48 Q153 54 160 47 Q165 41 159 36 Q161 29 154 27 Q147 26 142 32 L137 37Z"/>
+<path class="strand" d="M149 33 Q157 29 157 35 M151 46 Q158 47 160 41"/>
+<path class="skin" d="M108 52 Q104 56 106 62 Q106 65 101 71 Q99 74 106 74 Q106 79 109 80 Q109 87 116 87 Q127 88 133 80 L139 72 Q150 57 140 44 Q119 34 108 52Z"/>
+
+<path class="hair" d="M106 56 Q99 48 107 38 Q117 25 132 30 Q148 31 151 46 Q153 60 140 72 Q134 70 132 62 L130 57 Q121 53 119 44 Q116 51 106 56Z"/>
+<path class="strand" d="M106 46 Q111 34 125 33 M122 36 Q125 49 140 53 M133 36 Q145 41 145 48 M142 63 Q147 61 147 57"/>
+<path class="skin" d="M132 61 Q135 56 139 59 Q143 64 136 69 L133 69"/>
+<path class="fine" d="M134 64 Q137 60 138 62 M107 61 Q112 59 115 61 M108 65 Q111 66 114 64 M107 78 Q111 78 113 77 M117 87 Q123 88 128 83"/>
+</g>
+<path class="skin" d="M144 108 Q138 111 128 118 L109 131 Q100 132 91 135 L78 139 L69 139 Q65 138 62 140 L55 144 Q51 146 54 148 L61 149 Q60 152 64 153 L70 153 Q75 154 80 150 L87 145 L113 142 Q119 142 124 139 L151 127 Q158 121 156 116Z"/>
+<path class="fine" d="M56 147 L64 144 L70 145 M61 149 L66 147 L73 148 M65 152 L70 150 L75 150 M79 140 Q83 140 86 143 M114 135 L122 133"/>
+<path class="top" d="M153 99 Q142 97 137 104 L127 114 Q131 123 145 131 L157 124 Q168 115 164 105"/>
+<path class="stitch" d="M130 114 Q135 122 146 127 M181 114 Q190 120 193 130"/>
+<path class="guide" d="M98 116 L79 123 M84 116 L78 123 L87 125"/>
+
+</g>
+</svg>
