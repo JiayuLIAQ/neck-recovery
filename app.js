@@ -1,8 +1,9 @@
 import {DEFAULT_ROUTINE, STORAGE_KEY, initialState, current, loadState, saveState,
-  advance, pause, tick, completeSet, finishPartial, exportHistory, importHistory,
-  routineFor, planFor, totalFor, setRoutine} from './engine.js?v=2';
-import {messages, exerciseText, doseText} from './locale.js';
-import {openPlanEditor} from './plan-editor.js';
+  advance, pause, tick, suspend, recover, completeSet, finishPartial, exportHistory, importHistory,
+  routineFor, stepAt, progressBySegment, totalFor, setRoutine} from './engine.js?v=3';
+import {cuePlayer} from './audio.js';
+import {messages, exerciseText, doseText} from './locale.js?v=3';
+import {openPlanEditor} from './plan-editor.js?v=3';
 
 const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'zh';
 const t = messages[lang];
@@ -26,7 +27,8 @@ const isComplete = record => record.completedReps === totalFor(recordRoutine(rec
 const routineKey = routine => JSON.stringify(routine);
 let listKey = '';
 const soundKey = 'neck-practice.sound.v1';
-let state = initialState(), persistence = true, soundEnabled = true, context, wakeLock;
+let state = initialState(), persistence = true, soundEnabled = true, wakeLock;
+let timerInView = false, changingLanguage = false, audioRequest = 0;
 let toastTimeout, lastDate = '', screen = '', clockValue = '', interval, wakeGeneration = 0;
 
 function storageAlert(message) {
@@ -42,27 +44,26 @@ function toast(message) {
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => $('toast').classList.remove('show'),4200);
 }
-function unlockAudio() {
-  if (!soundEnabled) return;
-  try {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (Audio) {
-      context ??= new Audio();
-      if (context.state === 'suspended') context.resume().catch(()=>{});
-    }
-  } catch {}
+function soundFeedback(message) {
+  const feedback = $('sound-feedback');
+  if (feedback.textContent !== message) feedback.textContent = message;
+  feedback.hidden = !message;
 }
-function chime() {
-  if (!soundEnabled || context?.state !== 'running') return;
-  try {
-    for (const [offset,hz] of [[0,560],[.18,760]]) {
-      const osc = context.createOscillator(), amp = context.createGain(), start = context.currentTime + offset;
-      osc.frequency.value = hz; amp.gain.setValueAtTime(0.001,start);
-      amp.gain.exponentialRampToValueAtTime(.12,start+.025);
-      amp.gain.exponentialRampToValueAtTime(.001,start+.28);
-      osc.connect(amp); amp.connect(context.destination); osc.start(start); osc.stop(start+.3);
-    }
-  } catch {}
+function stopCues() {
+  if ($('sound-feedback').textContent === t.soundWaiting) soundFeedback('');
+  audioRequest++;
+  cuePlayer.stop();
+}
+function playCue(kind, options = {}) {
+  if (!options.test && (!soundEnabled || !timerInView)) return;
+  const request = ++audioRequest;
+  if (options.test) soundFeedback(t.soundWaiting);
+  else if ($('sound-feedback').textContent === t.soundWaiting) soundFeedback('');
+  // Invoke playback in the click handler for a user-initiated sound test.
+  void cuePlayer.play(kind, {gesture: Boolean(options.gesture)}).then(played => {
+    if (request !== audioRequest) return;
+    if (!played || options.test) soundFeedback(played ? t.soundTested : t.soundFailed);
+  }).catch(() => {if (request === audioRequest) soundFeedback(t.soundFailed);});
 }
 function renderSound() {
   $('sound').setAttribute('aria-pressed',String(soundEnabled));
@@ -72,7 +73,7 @@ function renderSound() {
 }
 async function updateWakeLock() {
   const generation = ++wakeGeneration;
-  const needsLock = state.active?.deadline != null && document.visibilityState === 'visible';
+  const needsLock = timerInView && state.active?.deadline != null && document.visibilityState === 'visible';
   if (!needsLock) {if (wakeLock) {const lock=wakeLock; wakeLock=null; await lock.release().catch(()=>{});} return;}
   if (wakeLock && !wakeLock.released || !navigator.wakeLock) return;
   try {
@@ -84,7 +85,8 @@ async function updateWakeLock() {
 }
 function sameProgress(a, b) {
   return a.active?.id === b.active?.id && a.active?.completed === b.active?.completed &&
-    a.active?.deadline === b.active?.deadline && a.active?.pausedMs === b.active?.pausedMs &&
+    a.active?.timerKind === b.active?.timerKind && a.active?.deadline === b.active?.deadline &&
+    a.active?.pausedMs === b.active?.pausedMs &&
     (a.active || a.history[0]?.id === b.history[0]?.id) &&
     routineKey(routineFor(a)) === routineKey(routineFor(b));
 }
@@ -105,29 +107,35 @@ async function change(transition, options = {}) {
     }
     state = next;
     render();
-    const wasExpired = base.active?.deadline != null && base.active.deadline <= now;
-    if (next !== base && wasExpired && options.signal && next.active) {
-      chime();
-      const step = current(next);
-      toast(t.next(exerciseText(lang, step.segment.id).name, sideName(step.segment.side), step.rep));
-    }
-    if (options.training && !next.active && next.history.length > base.history.length) {
-      const record = base.active
-        ? next.history.find(r => r.id === base.active.id)
-        : next.history.find(r => !base.history.some(old => old.id === r.id));
-      if (record && isComplete(record)) {
-        chime();
-        toast(t.finished(recordRoutine(record).exercises.length));
-      }
-    }
+    if (options.training && next !== base) announceTransition(base, next, now);
     return {before: base, after: next};
   };
   return navigator.locks?.request ? navigator.locks.request(STORAGE_KEY, {mode: 'exclusive'}, apply) : apply();
 }
 
+function announceTransition(before, after, now) {
+  if (!after.active) {
+    if (!before.active || after.history.length <= before.history.length) return;
+    const record = after.history.find(item => item.id === before.active.id);
+    if (record && isComplete(record)) {
+      playCue('complete');
+      toast(t.finished(recordRoutine(record).exercises.length));
+    }
+    return;
+  }
+  const previous = current(before, now), next = current(after, now);
+  if (previous.phase === next.phase) {
+    if (next.phase === 'counting' && previous.segment.set !== next.segment.set) playCue('complete');
+    return;
+  }
+  if (next.phase === 'preparing') playCue('prepare');
+  else if (next.phase === 'running' || next.phase === 'counting') playCue('hold');
+  else if (next.phase === 'paused') stopCues();
+}
+
 function clock(c) {
   const seconds = Math.ceil(c.remainingMs / 1000);
-  const value = c.segment.seconds
+  const value = c.phase !== 'counting'
     ? String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0')
     : (c.rep - 1) + '<small> / ' + c.segment.reps + '</small>';
   if (clockValue !== value) {
@@ -160,6 +168,19 @@ function ensureList(routine) {
   }
 }
 
+function phaseCue(c, routine, copy, side) {
+  if (c.phase === 'ready') return t.readyHint;
+  const previous = stepAt(routine, c.completed - 1, state.active?.order);
+  const switched = side && previous?.segment.id === c.segment.id && previous.segment.side !== c.segment.side;
+  let prompt;
+  if (c.phase === 'preparing') prompt = switched ? t.switchCue : t.prepareCue;
+  else if (c.phase === 'paused') prompt = c.timerKind === 'prepare' ? t.pausedPrep : t.pausedHold;
+  else prompt = c.phase === 'running' ? t.holdCue : t.countCue;
+  const item = routine.exercises.find(exercise => exercise.id === c.segment.id);
+  const set = item.sets > 1 ? t.set(c.segment.set) : '';
+  return [prompt, copy.name, side, set, t.rep(c.rep, c.segment.reps)].filter(Boolean).join(t.phraseJoin);
+}
+
 function renderTrainer(c, routine) {
   ensureList(routine);
   const index = routine.exercises.findIndex(item => item.id === c.segment.id);
@@ -175,10 +196,15 @@ function renderTrainer(c, routine) {
   $('side-chip').textContent = side ? side + (item.sets > 1 ? t.phraseJoin + set : '') : set;
   $('rep-chip').textContent = t.rep(c.rep, c.segment.reps);
   $('instruction').textContent = copy.cue(c.segment.side);
-  $('clock-status').textContent = t.clockStatus[c.phase];
+  const cue = phaseCue(c, routine, copy, side);
+  if ($('phase-cue').textContent !== cue) $('phase-cue').textContent = cue;
+  $('phase-cue').hidden = false;
+  $('phase-cue').closest('.trainer').dataset.phase = c.phase;
+  $('clock-status').textContent = c.phase === 'paused'
+    ? (c.timerKind === 'prepare' ? t.pausedPrep : t.pausedHold) : t.clockStatus[c.phase];
   clock(c);
-  const symbol = {ready: 'play', paused: 'play', running: 'pause', counting: 'plus'}[c.phase];
-  $('action').innerHTML = icon(symbol) + t.action[c.phase];
+  const symbol = {ready: 'play', paused: 'play', preparing: 'pause', running: 'pause', counting: 'plus'}[c.phase];
+  $('action').innerHTML = icon(symbol) + (c.phase === 'ready' && state.active ? t.startPrep : t.action[c.phase]);
   $('end').hidden = !state.active;
   $('set-done').hidden = c.phase !== 'counting';
   $('edit-plan').disabled = Boolean(state.active);
@@ -275,14 +301,12 @@ function renderDates(now, dailyGoal) {
 }
 
 function detailLine(record) {
-  const routine = recordRoutine(record), plan = planFor(routine);
-  let offset = 0;
+  const routine = recordRoutine(record);
+  const progress = progressBySegment(routine, record.completedReps, record.order);
   return routine.exercises.map(item => {
-    const pieces = plan.filter(segment => segment.id === item.id).map(segment => {
-      const done = Math.max(0, Math.min(record.completedReps - offset, segment.reps));
-      offset += segment.reps;
+    const pieces = progress.filter(segment => segment.id === item.id).map(segment => {
       const label = [sideName(segment.side), item.sets > 1 ? t.set(segment.set) : ''].filter(Boolean).join(' ');
-      return (label ? label + ' ' : '') + done + '/' + segment.reps;
+      return (label ? label + ' ' : '') + segment.done + '/' + segment.reps;
     });
     return '<li>' + exerciseText(lang, item.id).name + ' · ' + pieces.join(t.divider) + '</li>';
   }).join('');
@@ -338,19 +362,42 @@ function route() {
     if (screen === id) $('tab-' + id).setAttribute('aria-current', 'page');
     else $('tab-' + id).removeAttribute('aria-current');
   }
+  syncTimerView();
   updateLanguageLink();
   document.title = (screen === 'history' ? t.historyTitle : t.trainingTitle) + ' · ' + t.brand;
   render();
   window.scrollTo(0, 0);
 }
 
+// Only the visible trainer advances the sequence. In the background an already
+// displayed hold can finish once, but the next hold always needs visible prep.
+function syncTimerView(forceHidden = false) {
+  const visible = !forceHidden && screen === 'training' && document.visibilityState === 'visible';
+  if (timerInView === visible) return;
+  timerInView = visible;
+  if (visible) {
+    changingLanguage = false;
+    cuePlayer.foreground();
+    void change(recover, {training: true});
+    return;
+  }
+  clearTimeout(interval);
+  stopCues();
+  void updateWakeLock();
+  if (!changingLanguage && state.active?.deadline != null) {
+    const leftAt = Date.now();
+    void change(base => suspend(base, leftAt), {guard: true, training: true});
+  }
+}
+
 function schedule() {
   clearTimeout(interval);
+  if (document.visibilityState !== 'visible') return;
   const now = Date.now(), deadline = state.active?.deadline;
-  if (deadline != null) {
+  if (timerInView && deadline != null) {
     const c = current(state, now);
     if (c.remainingMs === 0) {
-      interval = setTimeout(() => void change(tick, {signal: true, training: true}), 0);
+      interval = setTimeout(() => void change((base, at) => timerInView && document.visibilityState === 'visible' ? tick(base, at) : base, {training: true}), 0);
       return;
     }
     clock(c);
@@ -376,16 +423,19 @@ function showDialog(kicker, html, buttons) {
   $('modal').showModal();
 }
 
-function showExercise(item) {
+async function showExercise(item) {
+  if (state.active?.deadline != null) await change(pause, {guard: true, training: true});
+  if ($('modal').open) return;
   const c = current(state), copy = exerciseText(lang, item.id);
   const side = item.side === 'both' ? (item.id === c.segment.id ? c.segment.side : 'left') : item.side;
   const picture = '<img class="dialog-pic" ' + (side === 'right' ? 'style="transform:scaleX(-1)" ' : '') +
     'src="' + artUrl(item.id) + '" alt="">';
+  const order = item.side === 'both' ? (state.active?.order === 'grouped' ? t.groupedOrder : t.altOrder) : '';
   const dose = doseText(lang, item) + (side ? ' · ' + t.demo(side) : '');
   const source = '<p><a class="source-link" href="' + sheetBase + sheetFiles[item.id] +
     '_English.html" target="_blank" rel="noopener noreferrer">' + t.sourceLabel + '</a></p>';
   showDialog(t.type(item.id, copy.type), picture + '<h2 id="dialog-title">' + copy.name +
-    '</h2><p class="dialog-scheme">' + dose + '</p><p>' + copy.cue(side) + '</p>' + source, [[t.back, 'primary']]);
+    '</h2><p class="dialog-scheme">' + dose + '</p><p>' + copy.cue(side) + '</p>' + (order ? '<p>' + order + '</p>' : '') + source, [[t.back, 'primary']]);
 }
 
 $('close-dialog').onclick = () => $('modal').close();
@@ -413,15 +463,15 @@ $('edit-plan').onclick = () => {
 };
 
 $('action').onclick = () => {
-  unlockAudio();
-  void change(current(state).phase === 'running' ? pause : advance, {guard: true, signal: true, training: true});
+  if (soundEnabled) cuePlayer.unlock();
+  void change(state.active?.deadline != null ? pause : advance, {guard: true, training: true});
 };
 $('set-done').onclick = () => {
-  unlockAudio();
+  if (soundEnabled) cuePlayer.unlock();
   void change(completeSet, {guard: true, training: true});
 };
 $('end').onclick = async () => {
-  if (current(state).phase === 'running') await change(pause, {guard: true, signal: true, training: true});
+  if (state.active?.deadline != null) await change(pause, {guard: true, training: true});
   if (!state.active) return;
   const viewed = state, done = current(state).completed;
   showDialog(t.endKicker, '<h2 id="dialog-title">' + (done ? t.saveTitle : t.endTitle) +
@@ -436,8 +486,11 @@ $('sound').onclick = () => {
   soundEnabled = !soundEnabled;
   try {localStorage.setItem(soundKey, soundEnabled ? 'on' : 'off');} catch {}
   renderSound();
-  if (soundEnabled) {unlockAudio(); context?.resume().then(chime).catch(() => {});}
+  if (soundEnabled) cuePlayer.unlock();
+  else stopCues();
+  soundFeedback('');
 };
+$('test-sound').onclick = () => playCue('complete', {gesture: true, test: true});
 $('export').onclick = () => {
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([exportHistory(state)], {type: 'application/json'}));
   a.href = url;
@@ -460,23 +513,28 @@ $('file').onchange = async e => {
 window.addEventListener('storage', e => {
   if (e.key === soundKey || e.key === null) {
     soundEnabled = e.key === null || e.newValue !== 'off';
+    if (!soundEnabled) stopCues();
     renderSound();
   }
-  if (persistence && (e.key === STORAGE_KEY || e.key === null)) void change(tick);
+  // Storage events only synchronize the display. A hidden tab must never
+  // drive another tab's timer forward.
+  if (persistence && (e.key === STORAGE_KEY || e.key === null)) void change(base => base);
 });
-$('language').addEventListener('click', updateLanguageLink);
+$('language').addEventListener('click', event => {
+  updateLanguageLink();
+  changingLanguage = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+});
 window.addEventListener('hashchange', route);
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') void change(tick, {signal: true, training: true});
-  else void updateWakeLock();
-});
+document.addEventListener('visibilitychange', () => syncTimerView());
+window.addEventListener('pagehide', () => syncTimerView(true));
 window.addEventListener('pageshow', event => {
-  if (event.persisted) void change(tick, {signal: true, training: true});
+  if (event.persisted) {changingLanguage = false; syncTimerView();}
 });
-// A language link opens a fresh document. Resume audio where autoplay is
-// permitted, and unlock it on the next interaction on gesture-gated browsers.
-if (state.active?.deadline != null) unlockAudio();
-document.addEventListener('pointerdown', unlockAudio, {once: true, passive: true});
-document.addEventListener('keydown', unlockAudio, {once: true});
+// Browsers that restrict autoplay can unlock audio on the first interaction
+// after the user changes language or restores the trainer.
+document.addEventListener('click', event => {
+  const audioControl = event.target.closest('#action, #set-done, #test-sound, #sound');
+  if (!audioControl && state.active?.deadline != null && soundEnabled) cuePlayer.unlock();
+}, {once: true});
 renderSound();
 route();

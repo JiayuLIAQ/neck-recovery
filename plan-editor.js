@@ -1,5 +1,5 @@
-import { DEFAULT_ROUTINE } from './engine.js?v=2';
-import { exerciseText } from './locale.js';
+import { DEFAULT_ROUTINE } from './engine.js?v=3';
+import { exerciseText } from './locale.js?v=3';
 
 const copy = {
   zh: {
