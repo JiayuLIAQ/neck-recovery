@@ -9,7 +9,7 @@ const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en'
 const t = messages[lang];
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
-const artUrl = id => new URL('./art/' + id.toLowerCase() + '.svg?v=2', import.meta.url).href;
+const artUrl = id => new URL('./art/' + id.toLowerCase() + '.svg?v=3', import.meta.url).href;
 const sheetBase = 'https://iris.hattiesburgclinic.com/patadv/exkit/Orthopedic/English/';
 const sheetFiles = {
   '23': '0290000340cs023m', '27': '0290000348cs027m', '24': '0290000342cs024m',

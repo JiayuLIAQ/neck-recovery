@@ -8,10 +8,11 @@
 .guide{fill:none;stroke:#ba6148;stroke-width:2.5}.softguide{fill:none;stroke:#d48b70;stroke-width:2;stroke-dasharray:2 4}
 .wall{fill:none;stroke:#a7bbaf;stroke-width:1.25}
 </style>
-<g class="figure">
+<defs><clipPath id="portrait"><path d="M0 0H260V164H0Z"/></clipPath></defs>
+<g class="figure" clip-path="url(#portrait)">
 
-<path class="skin" d="M124 82 Q132 96 126 102 L115 109 Q124 119 147 117 L158 104 Q143 100 142 87 L142 76Z"/>
-<path class="skinshade" d="M128 84 Q135 83 141 75 Q140 86 144 93 L136 98Z"/>
+<path class="skin" d="M123 81 Q129 90 127 98 Q126 103 126 106 Q135 117 149 114 L158 104 Q145 99 144 88 Q142 76 141 65Z"/>
+<path class="skinshade" d="M126 84 Q135 81 141 70 Q140 83 145 92 Q140 94 137 96 Q130 92 126 84Z"/>
 <g transform="translate(1 0)">
 <path class="hair" d="M144 48 Q153 54 160 47 Q165 41 159 36 Q161 29 154 27 Q147 26 142 32 L137 37Z"/>
 <path class="strand" d="M149 33 Q157 29 157 35 M151 46 Q158 47 160 41"/>
@@ -20,15 +21,15 @@
 <path class="hair" d="M106 56 Q99 48 107 38 Q117 25 132 30 Q148 31 151 46 Q153 60 140 72 Q134 70 132 62 L130 57 Q121 53 119 44 Q116 51 106 56Z"/>
 <path class="strand" d="M106 46 Q111 34 125 33 M122 36 Q125 49 140 53 M133 36 Q145 41 145 48 M142 63 Q147 61 147 57"/>
 <path class="skin" d="M132 61 Q135 56 139 59 Q143 64 136 69 L133 69"/>
-<path class="fine" d="M134 64 Q137 60 138 62 M107 61 Q112 59 115 61 M108 65 Q111 66 114 64 M107 78 Q111 78 113 77 M117 87 Q123 88 128 83"/>
+<path class="fine" d="M134 64 Q137 60 138 62 M107 61 Q112 59 115 61 M108 65 Q111 66 114 64 M107 78 Q111 78 113 77"/>
 </g>
-<path class="top" d="M124 100 Q130 109 140 110 Q152 110 156 101 Q171 105 179 113 Q188 123 193 144 L197 160 Q167 169 123 161 Q124 150 120 140 Q116 132 117 123 Q114 115 111 112 Q117 107 124 100Z"/>
-<path class="fabric" d="M153 114 Q161 121 161 134 L166 164 L154 164 Q153 151 147 147 Q146 123 153 114Z"/>
-<path class="skin" d="M156 139 Q163 141 178 138 L182 161 Q173 164 160 165Z"/>
-<path class="top" d="M155 112 Q167 106 175 118 Q180 128 182 139 Q170 147 154 142 L151 127"/>
-<path class="stitch" d="M123 104 Q138 120 156 106 M155 139 Q169 143 180 136 M123 152 Q128 153 133 152 M125 158 Q140 162 152 161"/>
-<path class="softguide" d="M76 84 H97"/>
-<path class="guide" d="M82 95 H106 M100 90 L107 95 L100 100"/>
+<path class="top" d="M125 101 Q130 109 140 110 Q150 110 156 101 Q165 101 173 108 Q181 116 182 133 Q183 148 184 169 H122 Q124 156 119 144 Q113 131 117 121 Q119 113 122 109 Q125 105 125 101Z"/>
+<path class="fabric" d="M151 122 Q152 135 157 140 L163 168 L153 168 Q153 154 149 146 Q147 134 151 122Z"/>
+<path class="skin" d="M155 137 Q167 142 177 135 Q180 147 179 160 L178 169 H159 Q157 152 155 137Z"/>
+<path class="top" d="M155 113 Q163 107 171 113 Q178 119 180 136 Q170 142 154 141 Q151 132 151 127"/>
+<path class="stitch" d="M126 105 Q139 118 155 105 M155 138 Q168 140 178 134 M123 151 Q128 153 133 152"/>
+<path class="softguide" d="M72 82 H80"/>
+<path class="guide" d="M84 82 H104 M98 77 L105 82 L98 87"/>
 
 </g>
 </svg>
