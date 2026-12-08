@@ -1,9 +1,9 @@
 import {DEFAULT_ROUTINE, STORAGE_KEY, initialState, current, loadState, saveState,
   advance, pause, tick, suspend, recover, completeSet, finishPartial, exportHistory, importHistory,
-  routineFor, stepAt, progressBySegment, totalFor, setRoutine} from './engine.js?v=3';
+  routineFor, progressBySegment, totalFor, setRoutine} from './engine.js?v=3';
 import {cuePlayer} from './audio.js';
-import {messages, exerciseText, doseText} from './locale.js?v=3';
-import {openPlanEditor} from './plan-editor.js?v=3';
+import {messages, exerciseText, doseText} from './locale.js?v=4';
+import {openPlanEditor} from './plan-editor.js?v=4';
 
 const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'zh';
 const t = messages[lang];
@@ -168,24 +168,15 @@ function ensureList(routine) {
   }
 }
 
-function phaseCue(c, routine, copy, side) {
-  if (c.phase === 'ready') return t.readyHint;
-  const previous = stepAt(routine, c.completed - 1, state.active?.order);
-  const switched = side && previous?.segment.id === c.segment.id && previous.segment.side !== c.segment.side;
-  let prompt;
-  if (c.phase === 'preparing') prompt = switched ? t.switchCue : t.prepareCue;
-  else if (c.phase === 'paused') prompt = c.timerKind === 'prepare' ? t.pausedPrep : t.pausedHold;
-  else prompt = c.phase === 'running' ? t.holdCue : t.countCue;
-  const item = routine.exercises.find(exercise => exercise.id === c.segment.id);
-  const set = item.sets > 1 ? t.set(c.segment.set) : '';
-  return [prompt, copy.name, side, set, t.rep(c.rep, c.segment.reps)].filter(Boolean).join(t.phraseJoin);
-}
-
 function renderTrainer(c, routine) {
   ensureList(routine);
   const index = routine.exercises.findIndex(item => item.id === c.segment.id);
   const item = routine.exercises[index], copy = exerciseText(lang, item.id);
   const side = sideName(c.segment.side), count = routine.exercises.length;
+  // The same five-second clock is used for initial setup and between repetitions.
+  const rest = c.timerKind === 'prepare' && c.completed > 0;
+  const phase = rest && c.phase === 'preparing' ? 'resting' : c.phase;
+  $('stage-label').textContent = rest ? t.upNext : t.currentExercise;
   $('ordinal').textContent = t.ordinal(index + 1, count);
   $('exercise-type').textContent = t.type(item.id, copy.type);
   $('exercise-title').textContent = copy.name;
@@ -195,13 +186,20 @@ function renderTrainer(c, routine) {
   const set = item.sets > 1 ? t.sets(c.segment.set, item.sets) : t.set(c.segment.set);
   $('side-chip').textContent = side ? side + (item.sets > 1 ? t.phraseJoin + set : '') : set;
   $('rep-chip').textContent = t.rep(c.rep, c.segment.reps);
-  $('instruction').textContent = copy.cue(c.segment.side);
-  const cue = phaseCue(c, routine, copy, side);
+  $('instruction').hidden = rest;
+  $('instruction').textContent = rest ? '' : copy.cue(c.segment.side);
+  const step = [copy.name, side, item.sets > 1 ? t.set(c.segment.set) : '', t.rep(c.rep, c.segment.reps)]
+    .filter(Boolean).join(t.phraseJoin);
+  const pausedLabel = rest ? t.pausedRest : c.timerKind === 'prepare' ? t.pausedPrep : t.pausedHold;
+  const prompt = {preparing: t.prepareCue, running: t.holdCue, counting: t.countCue, paused: pausedLabel};
+  let cue;
+  if (phase === 'resting') cue = t.restCue(step);
+  else if (phase === 'ready') cue = t.readyHint;
+  else cue = prompt[phase] + t.phraseJoin + step;
   if ($('phase-cue').textContent !== cue) $('phase-cue').textContent = cue;
   $('phase-cue').hidden = false;
-  $('phase-cue').closest('.trainer').dataset.phase = c.phase;
-  $('clock-status').textContent = c.phase === 'paused'
-    ? (c.timerKind === 'prepare' ? t.pausedPrep : t.pausedHold) : t.clockStatus[c.phase];
+  $('phase-cue').closest('.trainer').dataset.phase = phase;
+  $('clock-status').textContent = phase === 'paused' ? pausedLabel : t.clockStatus[phase];
   clock(c);
   const symbol = {ready: 'play', paused: 'play', preparing: 'pause', running: 'pause', counting: 'plus'}[c.phase];
   $('action').innerHTML = icon(symbol) + (c.phase === 'ready' && state.active ? t.startPrep : t.action[c.phase]);

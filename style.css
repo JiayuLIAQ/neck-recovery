@@ -269,6 +269,11 @@ input:focus-visible,select:focus-visible {outline:3px solid #bc743b; outline-off
 .trainer[data-phase="preparing"] .phase-cue {background:#fbecdd; color:#764329}
 .trainer[data-phase="preparing"] .clock {color:#854e32}
 .trainer[data-phase="preparing"] .signal {background:#be8057; box-shadow:0 0 0 4px #fbecdd}
+.trainer[data-phase="resting"] .clock-status {font-weight:700; color:#375d71}
+.trainer[data-phase="resting"] .clock {color:#375d71}
+.trainer[data-phase="resting"] .signal {background:#658a9b; box-shadow:0 0 0 4px #e8f0f4}
+.trainer[data-phase="resting"] .phase-cue {background:#e8f0f4; color:#34576a}
+.phase-cue:has(+ .instruction[hidden]) {margin-bottom:14px}
 @media(max-width:620px) {
   .sound-feedback {text-align:left}
   .nav-tools .sound-controls .sound {min-height:38px}

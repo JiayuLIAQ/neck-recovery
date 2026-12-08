@@ -31,6 +31,38 @@ test('timed reps start after preparation and automatically alternate sides in bo
   assert.equal(current(state, now).completed, 12);
 });
 
+test('every 30-second hold has a full 5-second lead-in, with no trailing wait after the last hold', () => {
+  const exercises = [
+    { id: '23', side: 'left', sets: 1, reps: 2, seconds: 30 },
+    { id: '27', side: 'right', sets: 1, reps: 1, seconds: 30 }
+  ];
+  let state = advance(setRoutine(initialState(), { dailyGoal: 1, exercises }), start);
+  let now = start;
+  for (const [id, side, rep] of [['23', 'left', 1], ['23', 'left', 2], ['27', 'right', 1]]) {
+    const prep = current(state, now);
+    assert.deepEqual([prep.segment.id, prep.segment.side, prep.rep], [id, side, rep]);
+    assert.equal(prep.phase, 'preparing');
+    assert.equal(prep.remainingMs, 5000);
+    assert.equal(tick(state, now + 4999), state);
+    assert.equal(current(state, now + 4999).remainingMs, 1);
+
+    now += 5000;
+    state = tick(state, now);
+    const hold = current(state, now);
+    assert.equal(hold.phase, 'running');
+    assert.equal(hold.remainingMs, 30000);
+    assert.equal(tick(state, now + 29999), state);
+    assert.equal(state.history.length, 0);
+    now += 30000;
+    state = tick(state, now);
+  }
+  assert.equal(state.active, null);
+  assert.equal(state.history.length, 1);
+  assert.equal(state.history[0].completedReps, 3);
+  assert.equal(state.history[0].finishedAt, now);
+  assert.equal(tick(state, now + 5000), state);
+});
+
 test('pause preserves either clock; a briefly delayed foreground tick presents one full next phase', () => {
   let state = pause(advance(initialState(), start), start + 2000);
   assert.equal(current(state).timerKind, 'prepare');
